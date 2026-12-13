@@ -8,6 +8,14 @@ export interface QuickMetric {
   value: string;
 }
 
+export interface HeroSlide {
+  id: string;
+  code: string;
+  caption: string;
+  src: string;
+  alt: string;
+}
+
 export interface CorridorSpec {
   label: string;
   value: string;
@@ -39,15 +47,42 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Consultation", href: "/#consultation" },
 ];
 
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "overpass-night",
+    code: "01",
+    caption: "ELEVATED HIGHWAY FLYOVER · NIGHT CORRIDOR",
+    src: "https://images.unsplash.com/photo-1766071939156-de0614e45503?auto=format&fit=crop&w=1600&q=80",
+    alt: "Illuminated elevated highway overpass at night with streetlights",
+  },
+  {
+    id: "interlocking-freeways",
+    code: "02",
+    caption: "MULTI-TIER FREEWAY INTERCHANGE · AERIAL ALIGNMENT",
+    src: "https://images.unsplash.com/photo-1496055401924-5e7fdc885742?auto=format&fit=crop&w=1600&q=80",
+    alt: "Aerial photography of interlocking multi-lane freeways with traffic",
+  },
+  {
+    id: "coastal-cliff-bridge",
+    code: "03",
+    caption: "SEA CLIFF VIADUCT · COASTAL EXPRESSWAY",
+    src: "https://images.unsplash.com/photo-1795739439694-4f5cb843f52a?auto=format&fit=crop&w=1600&q=80",
+    alt: "Aerial view of curved coastal highway viaduct along rocky cliffs at dusk",
+  },
+  {
+    id: "grade-separated-junction",
+    code: "04",
+    caption: "REGIONAL ARTERIAL JUNCTION · GRADE SEPARATION",
+    src: "https://images.unsplash.com/photo-1718635753137-1cef790cbd44?auto=format&fit=crop&w=1600&q=80",
+    alt: "Aerial view of multi-lane highway intersection and directional ramps",
+  },
+];
+
 export const HERO_CONTENT = {
   eyebrow: "HIGHWAY ENGINEERING & INTERCHANGE ADVISORY",
   headline: "Precision Corridors From Terrain to Tarmac",
   description:
     "Independent geometric design, grade separation, and structural pavement advisory for national highway authorities and infrastructure consortia.",
-  image: {
-    src: "https://lh3.googleusercontent.com/aida/ALJJyrBW9-LUqJ8tmsnjJRQNsU5Bi1jI80saEmln6wM8iQuIse4bs8zw5-_dSd0bS1miExBxaqqBO_Blae7pTbdd-nd-BmHwJm_4QTrN8SkG2VPwGKNXpRK87-SFKCy2Z9mUHsKJcdJGnOB4dppMQ13h3d7QloZ0q53GCUUfQlih_ZuU827-8XA_HW4CKxCyPAt9LMoG3zeRTZQZsJQ9yYm7m8l1m3YaTbo-QGF3rFo-XJai2zW3C2pT",
-    alt: "Illuminated highway flyover and cable-stayed bridge at twilight",
-  },
   metrics: [
     { label: "CORRIDORS DELIVERED", value: "1,420 km" },
     { label: "MAJOR INTERCHANGES", value: "38 Built" },
@@ -65,8 +100,8 @@ export const FEATURED_CORRIDORS: CorridorItem[] = [
     description:
       "Engineered porous friction-course pavement, cliffside rockfall catchment, and marine-grade bridge bearings across 68 kilometers.",
     image: {
-      src: "https://lh3.googleusercontent.com/aida/ALJJyrAIejXjJu7yOIUqa5swuFnOy5ifErjemCo6do8b0tqvu6ybLphhKXe2X9IDBw6R4xLxaInHvuFRWeOj6ZoHOr79kQctvck25XQR0WYlzHUDk-p-7-jC5zWgUIrl5LUwuZwIUUtXY5u27QthvRjGTvZh6KYycV_Fos6T_98zH3aoG7PKC1YOg9D2U8zRJDS0QI7KZXbcq9AL11yWr1QfnFJ7g6Xeulcc3jRBV31XETB3TZA6YxP8DL1K0iY",
-      alt: "Six-lane coastal expressway along cliffs",
+      src: "https://images.unsplash.com/photo-1767954581390-0bddde3b8575?auto=format&fit=crop&w=1200&q=80",
+      alt: "Curving coastal expressway viaduct along ocean cliffs",
     },
     specs: [
       { label: "LENGTH", value: "68.0 km" },
@@ -81,8 +116,8 @@ export const FEATURED_CORRIDORS: CorridorItem[] = [
     description:
       "Free-flow directional ramps eliminating weaving conflicts between regional freight and commuter express lanes.",
     image: {
-      src: "https://lh3.googleusercontent.com/aida/ALJJyrDLnxfAbprAkIEFmEAcevC4xi71-ywPMdb9kL_mMRNm7ltkyKdoTZ_9K7jWUzaQQFwy8ReOiYtwC1lN-i8VTH4MH-kg-tmUBx63d_Pj5UjUOb9v2SUvezGOGk4qGUHfb4gv5e1KowXOTDbCYkomJ1sKsyVYs0TBKl4wg1i8VxfFjQQHqyOdLDENZZ_43DjEmm4CCdHtfFinEpu2KQ4veIJDZZ0h0FVsYFExU8Epn_59ZxDPpeYarQC5A1g",
-      alt: "Sweeping curved concrete highway interchange",
+      src: "https://images.unsplash.com/photo-1510410493114-38f0a17d66ef?auto=format&fit=crop&w=1200&q=80",
+      alt: "Three parallel gray concrete highway alignments and ramps",
     },
     specs: [
       { label: "SPAN", value: "180 m" },
@@ -104,12 +139,12 @@ export const PRACTICE_CONTENT = {
   ] satisfies PracticePillar[],
   images: {
     primary: {
-      src: "https://lh3.googleusercontent.com/aida/ALJJyrB392-kdWabWM15YnQoe4mNDX6qZ2-qjkZzJBko87i1cY9e3y8vs6nwyYUkj3wnoCccQlzzZMFECPuvSGqfCZ37eACHRGsncgavNyjVtINmcb7jnbt_EcgWwDZY9IzbnNo_riZRZTgo192gujRWg8IwTMJ-o36Sqa3fa5RthnYKWrrhsxa6_hj4X_v-Ir8XxhEBOmy3QuqpliCYLL-8_vbfKX3zzqfyfnu4CKf1870YDeoJoBwEcUHKC4INbA",
-      alt: "Civil engineer reviewing highway alignment plans",
+      src: "https://images.unsplash.com/photo-1760708626681-59a5373819a6?auto=format&fit=crop&w=1200&q=80",
+      alt: "Highway paving and road construction equipment on fresh asphalt corridor",
     },
     secondary: {
-      src: "https://lh3.googleusercontent.com/aida/ALJJyrD0oM8HbweupZLaDexEX-5RG5b3XLQ5nLg0AV20CZWuyz0kXg2uZmkKp5B-_QDXOdI-knh9HLZNSw6ZWlDftpGA6tnoRxIJL5P9Mmj2cBNJc0uMIR9w7qJQa28LVTg1fV6mPN2XSumD7ZfPVE4DGNMAKo3rqSy_hJtDC1yrKIDdknr8LLR1mW-mBYNNezh9m2PxZndD8BZbQOpMVOOYQEPq3nH9pMwR1J6c3e0hSQs8VC9Y6M4lQ_vrJ_Y-Bg",
-      alt: "Concrete viaduct pier",
+      src: "https://images.unsplash.com/photo-1445034268571-0c6be767131b?auto=format&fit=crop&w=1080&q=80",
+      alt: "Elevated concrete highway overpass and structural piers",
     },
   },
 };

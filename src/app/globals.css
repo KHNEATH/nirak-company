@@ -194,6 +194,15 @@
   }
 }
 
+@keyframes kenBurnsZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
 .hero-enter {
   animation: editorialFadeUp 550ms cubic-bezier(0.2, 0, 0, 1) both;
 }
@@ -206,8 +215,13 @@
   animation-delay: 160ms;
 }
 
+.hero-slide-zoom {
+  animation: kenBurnsZoom 6500ms ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-enter {
+  .hero-enter,
+  .hero-slide-zoom {
     animation: none !important;
   }
 }

@@ -28,8 +28,8 @@ export const ABOUT_HERO = {
   description:
     "Strada & Co. advises national ministries, toll concessionaires, and civil consortia on complex grade separations, terrain-sensitive alignments, and 50-year pavement assets.",
   image: {
-    src: "https://lh3.googleusercontent.com/aida/ALJJyrDLnxfAbprAkIEFmEAcevC4xi71-ywPMdb9kL_mMRNm7ltkyKdoTZ_9K7jWUzaQQFwy8ReOiYtwC1lN-i8VTH4MH-kg-tmUBx63d_Pj5UjUOb9v2SUvezGOGk4qGUHfb4gv5e1KowXOTDbCYkomJ1sKsyVYs0TBKl4wg1i8VxfFjQQHqyOdLDENZZ_43DjEmm4CCdHtfFinEpu2KQ4veIJDZZ0h0FVsYFExU8Epn_59ZxDPpeYarQC5A1g",
-    alt: "Sweeping curved concrete highway interchange designed by Strada & Co.",
+    src: "https://images.unsplash.com/photo-1532201633958-497feb474315?auto=format&fit=crop&w=1600&q=80",
+    alt: "Aerial view of multi-lane highway alignment and grade-separated corridor",
   },
   metrics: [
     { label: "INDEPENDENT PRACTICE", value: "15 Years" },
@@ -104,8 +104,8 @@ export const DELIVERY_CAPABILITIES = {
     },
   ] satisfies DeliveryPhase[],
   image: {
-    src: "https://lh3.googleusercontent.com/aida/ALJJyrB392-kdWabWM15YnQoe4mNDX6qZ2-qjkZzJBko87i1cY9e3y8vs6nwyYUkj3wnoCccQlzzZMFECPuvSGqfCZ37eACHRGsncgavNyjVtINmcb7jnbt_EcgWwDZY9IzbnNo_riZRZTgo192gujRWg8IwTMJ-o36Sqa3fa5RthnYKWrrhsxa6_hj4X_v-Ir8XxhEBOmy3QuqpliCYLL-8_vbfKX3zzqfyfnu4CKf1870YDeoJoBwEcUHKC4INbA",
-    alt: "Civil engineer reviewing highway alignment plans on site",
+    src: "https://images.unsplash.com/photo-1520594923568-1b5d82587f86?auto=format&fit=crop&w=1200&q=80",
+    alt: "Aerial engineering view of concrete highway interchange geometry",
   },
 };
 
