@@ -38,7 +38,7 @@ export interface PracticePillar {
   title: string;
 }
 
-export const BRAND_NAME = "STRADA & CO.";
+export const BRAND_NAME = "Nirak Engineering";
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "Corridor Index", href: "/#index" },
