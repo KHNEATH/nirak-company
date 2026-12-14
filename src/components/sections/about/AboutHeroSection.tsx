@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { ABOUT_HERO } from "@/data/about";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { ArchitecturalGrid } from "@/components/ui/ArchitecturalGrid";
 import { MetricBar } from "@/components/ui/MetricBar";
 
 export function AboutHeroSection() {
   return (
     <section
       id="top"
-      className="relative bg-light-primary-container text-light-on-primary overflow-hidden"
+      className="relative bg-[#0c1817] text-white overflow-hidden"
     >
       <Image
         src={ABOUT_HERO.image.src}
@@ -19,20 +19,20 @@ export function AboutHeroSection() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-light-primary-container/80 via-light-primary-container/55 to-light-primary-container/95"
+        className="absolute inset-0 bg-gradient-to-b from-[#071110]/80 via-[#0d1c1b]/55 to-[#071110]/95"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col justify-between min-h-[640px] pb-section-md">
-        <SiteHeader activePath="/about" />
+      <ArchitecturalGrid tone="light-alpha" />
 
-        <div className="py-section-md max-w-3xl flex flex-col gap-gutter-lg">
-          <span className="hero-enter font-label text-label-md uppercase text-light-on-primary-container tabular-nums">
+      <div className="relative z-10 max-w-[1312px] mx-auto px-5 lg:px-12 flex flex-col justify-between min-h-[680px] pt-32 pb-14">
+        <div className="py-10 max-w-3xl flex flex-col gap-6">
+          <span className="hero-enter text-[12px] lg:text-[13px] font-medium uppercase tracking-[0.2em] text-dohwa-divider-blue tabular-nums">
             {ABOUT_HERO.eyebrow}
           </span>
-          <h1 className="hero-enter hero-enter-delay-1 font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+          <h1 className="hero-enter hero-enter-delay-1 text-[36px] sm:text-[48px] lg:text-[64px] font-bold leading-[1.1] tracking-[-0.02em] text-white text-balance">
             {ABOUT_HERO.headline}
           </h1>
-          <p className="hero-enter hero-enter-delay-2 font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">
+          <p className="hero-enter hero-enter-delay-2 text-[17px] lg:text-[20px] font-light leading-[1.6] text-white/85 text-pretty max-w-2xl">
             {ABOUT_HERO.description}
           </p>
         </div>

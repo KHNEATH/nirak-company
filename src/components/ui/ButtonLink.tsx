@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type ButtonVariant = "primary" | "tonal";
+type ButtonVariant = "primary" | "outline" | "tonal";
 
 interface ButtonLinkProps {
   href: string;
@@ -12,9 +12,11 @@ interface ButtonLinkProps {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary",
+    "bg-dohwa-green text-white border border-dohwa-green hover:bg-dohwa-green-dark hover:border-dohwa-green-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-dohwa-green",
+  outline:
+    "bg-white text-dohwa-ink border border-dohwa-ink hover:bg-dohwa-green hover:text-white hover:border-dohwa-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-dohwa-green",
   tonal:
-    "bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-on-primary",
+    "bg-white text-dohwa-green border border-white hover:bg-dohwa-ice focus-visible:outline focus-visible:outline-2 focus-visible:outline-white",
 };
 
 export function ButtonLink({
@@ -26,7 +28,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`inline-flex items-center justify-center rounded-full px-6 py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change ${VARIANT_CLASSES[variant]} ${className}`.trim()}
+      className={`inline-flex items-center justify-center rounded-full px-7 py-3.5 text-[15px] font-medium tracking-[0.02em] transition-all duration-300 ease-[cubic-bezier(0.77,0,0.18,1)] ${VARIANT_CLASSES[variant]} ${className}`.trim()}
     >
       {children}
     </Link>

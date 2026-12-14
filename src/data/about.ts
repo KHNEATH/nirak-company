@@ -26,7 +26,7 @@ export const ABOUT_HERO = {
   eyebrow: "PRACTICE PROFILE · EST. 2011",
   headline: "Independent Highway Counsel Built on Geometric Rigor",
   description:
-    "Strada & Co. advises national ministries, toll concessionaires, and civil consortia on complex grade separations, terrain-sensitive alignments, and 50-year pavement assets.",
+    "Nirak Engineering advises national ministries, toll concessionaires, and civil consortia on complex grade separations, terrain-sensitive alignments, and 50-year pavement assets.",
   image: {
     src: "https://images.unsplash.com/photo-1532201633958-497feb474315?auto=format&fit=crop&w=1600&q=80",
     alt: "Aerial view of multi-lane highway alignment and grade-separated corridor",
@@ -37,14 +37,14 @@ export const ABOUT_HERO = {
     { label: "DESIGN HORIZON", value: "50 Years" },
   ] satisfies QuickMetric[],
   ctaLabel: "Explore Corridors",
-  ctaHref: "/#index",
+  ctaHref: "/#corridors",
 };
 
 export const FIRM_MANDATE = {
   eyebrow: "01 · INSTITUTIONAL MANDATE",
   headline: "Unconflicted Advisory From Feasibility to Handover",
   paragraphs: [
-    "Founded in 2011 as an independent specialist consultancy, Strada & Co. intentionally avoids EPC contracting or material supply. Every alignment option, interchange geometry, and rehabilitation specification is evaluated solely on lifecycle safety, hydraulic resilience, and capital efficiency.",
+    "Founded in 2011 as an independent specialist consultancy, Nirak Engineering intentionally avoids EPC contracting or material supply. Every alignment option, interchange geometry, and rehabilitation specification is evaluated solely on lifecycle safety, hydraulic resilience, and capital efficiency.",
     "Our principal engineers embed directly with public highway agencies and tender review boards—bridging high-density aerial LiDAR modeling with constructible, code-compliant civil documentation.",
   ],
   standardsTitle: "GOVERNING STANDARDS & ACCREDITATIONS",
@@ -111,7 +111,7 @@ export const DELIVERY_CAPABILITIES = {
 
 export const LEADERSHIP_TEAM: LeadershipMember[] = [
   {
-    id: "marcus-ferrari",
+    id: "marco-bellini",
     role: "MANAGING PRINCIPAL · GEOMETRIC DESIGN",
     name: "Marco Bellini, PE",
     credentials: "MSc Civil Engineering · 22 Years Experience",
@@ -120,7 +120,7 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
     focusMetricValue: "24 Major",
   },
   {
-    id: "elena-kardash",
+    id: "elena-vance",
     role: "PRINCIPAL · STRUCTURAL PAVEMENT",
     name: "Elena Vance, PhD",
     credentials: "PhD Pavement Mechanics · 18 Years Experience",
@@ -129,7 +129,7 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
     focusMetricValue: "2,100 km",
   },
   {
-    id: "david-okafor",
+    id: "henrik-lindholm",
     role: "DIRECTOR · ROAD SAFETY AUDITS",
     name: "Henrik Lindholm, CEng",
     credentials: "Certified Lead RSA · 16 Years Experience",

@@ -1,24 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import type { HeroSlide } from "@/data/corridors";
+import { ArchitecturalGrid } from "@/components/ui/ArchitecturalGrid";
 
 interface HeroCarouselShellProps {
   slides: HeroSlide[];
-  header: ReactNode;
-  heroCopy: ReactNode;
-  metricBar: ReactNode;
 }
 
-const SLIDE_INTERVAL_MS = 5500;
+const SLIDE_INTERVAL_MS = 6000;
 
-export function HeroCarouselShell({
-  slides,
-  header,
-  heroCopy,
-  metricBar,
-}: HeroCarouselShellProps) {
+export function HeroCarouselShell({ slides }: HeroCarouselShellProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -37,6 +30,8 @@ export function HeroCarouselShell({
   }, [slides.length, isPaused]);
 
   const activeSlide = slides[activeIndex];
+  const prevSlide = slides[(activeIndex - 1 + slides.length) % slides.length];
+  const nextSlide = slides[(activeIndex + 1) % slides.length];
   const totalLabel = String(slides.length).padStart(2, "0");
 
   const goToPrevious = () => {
@@ -54,9 +49,9 @@ export function HeroCarouselShell({
       aria-label="Highway engineering showcase"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative bg-light-primary-container text-light-on-primary overflow-hidden"
+      className="relative bg-[#0c1817] text-white overflow-hidden min-h-[760px] lg:h-[92vh] lg:max-h-[960px] flex flex-col justify-between"
     >
-      {/* Background Slideshow */}
+      {/* Full-Bleed Background Photography */}
       <div className="absolute inset-0" aria-hidden="true">
         {slides.map((slide, index) => {
           const isActive = index === activeIndex;
@@ -64,7 +59,7 @@ export function HeroCarouselShell({
             <div
               key={slide.id}
               className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
-                isActive ? "opacity-55 z-0" : "opacity-0 z-0"
+                isActive ? "opacity-80 z-0" : "opacity-0 z-0"
               }`}
             >
               <Image
@@ -80,103 +75,123 @@ export function HeroCarouselShell({
         })}
       </div>
 
-      {/* Gradient Scrim */}
+      {/* Atmospheric Dark Scrim */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-light-primary-container/75 via-light-primary-container/45 to-light-primary-container/90"
+        className="absolute inset-0 bg-gradient-to-b from-[#071110]/70 via-[#0b1918]/35 to-[#071110]/80"
       />
 
-      {/* Foreground Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col justify-between min-h-[760px] pb-section-md">
-        {header}
+      {/* DOHWA-Style Architectural 1px Grid Lines & Crosshairs */}
+      <ArchitecturalGrid tone="light-alpha" />
 
-        {heroCopy}
+      {/* Top Spacer for Fixed Header */}
+      <div className="h-24 shrink-0" />
 
-        <div className="flex flex-col gap-gutter-md">
-          {/* Editorial Slideshow Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-            <span
-              aria-live="polite"
-              className="font-label text-label-sm uppercase text-light-on-primary-container tabular-nums"
-            >
-              {activeSlide.code} / {totalLabel} · {activeSlide.caption}
-            </span>
+      {/* Center Editorial Hero Typography */}
+      <div className="relative z-10 max-w-[1312px] w-full mx-auto px-5 lg:px-12 my-auto py-12 flex items-center justify-between gap-6">
+        {/* Left Adjacent Slide Trigger (Desktop) */}
+        <button
+          type="button"
+          onClick={goToPrevious}
+          aria-label={`Previous slide: ${prevSlide.tag}`}
+          className="hidden lg:flex flex-col items-start gap-2 text-white/75 hover:text-white transition-colors duration-300 cursor-pointer shrink-0 group"
+        >
+          <span className="text-[12px] font-bold tracking-[0.2em] uppercase">
+            {prevSlide.tag}
+          </span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="w-7 h-7 transition-transform duration-300 group-hover:-translate-x-1"
+          >
+            <path strokeLinecap="square" d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
 
-            <div className="flex items-center gap-gutter-md">
-              <div
-                className="flex items-center gap-2"
-                role="tablist"
-                aria-label="Choose hero slide"
-              >
-                {slides.map((slide, index) => {
-                  const isActive = index === activeIndex;
-                  return (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Show slide ${slide.code}: ${slide.caption}`}
-                      onClick={() => setActiveIndex(index)}
-                      className={`h-1.5 rounded-full transition-all duration-media-reveal ease-media-reveal cursor-pointer ${
-                        isActive
-                          ? "w-8 bg-light-secondary-container"
-                          : "w-3 bg-light-on-primary-container/35 hover:bg-light-on-primary-container/70"
-                      }`}
-                    />
-                  );
-                })}
-              </div>
+        {/* Center Headline */}
+        <div
+          key={activeSlide.id}
+          className="max-w-3xl mx-auto text-center flex flex-col items-center gap-6"
+        >
+          <span className="hero-enter text-[12px] lg:text-[13px] font-medium uppercase tracking-[0.22em] text-white/85 tabular-nums">
+            {activeSlide.code} / {totalLabel} · {activeSlide.tag}
+          </span>
 
-              <div className="flex items-center gap-gutter-xs">
+          <h1 className="hero-enter hero-enter-delay-1 text-[38px] sm:text-[52px] lg:text-[72px] font-bold leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] text-balance">
+            {activeSlide.headline}
+          </h1>
+
+          <p className="hero-enter hero-enter-delay-2 text-[17px] sm:text-[20px] lg:text-[24px] font-light leading-[1.5] tracking-[-0.01em] text-white/90 max-w-2xl text-pretty">
+            {activeSlide.subtitle}
+          </p>
+
+          {/* Compact Slide Pagination Dots */}
+          <div
+            className="hero-enter hero-enter-delay-2 flex items-center gap-3 pt-2"
+            role="tablist"
+            aria-label="Choose hero slide"
+          >
+            {slides.map((slide, index) => {
+              const isActive = index === activeIndex;
+              return (
                 <button
+                  key={slide.id}
                   type="button"
-                  onClick={goToPrevious}
-                  aria-label="Previous slide"
-                  className="w-8 h-8 rounded-full border border-light-on-primary-container/35 text-light-on-primary-container hover:text-light-on-primary hover:border-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change cursor-pointer"
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    className="w-4 h-4"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M12.5 15l-5-5 5-5"
-                    />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={goToNext}
-                  aria-label="Next slide"
-                  className="w-8 h-8 rounded-full border border-light-on-primary-container/35 text-light-on-primary-container hover:text-light-on-primary hover:border-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change cursor-pointer"
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    className="w-4 h-4"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M7.5 5l5 5-5 5"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Show slide ${slide.code}: ${slide.tag}`}
+                  onClick={() => setActiveIndex(index)}
+                  className={`h-[3px] transition-all duration-500 cursor-pointer ${
+                    isActive
+                      ? "w-10 bg-white"
+                      : "w-4 bg-white/35 hover:bg-white/70"
+                  }`}
+                />
+              );
+            })}
           </div>
-
-          {metricBar}
         </div>
+
+        {/* Right Adjacent Slide Trigger (Desktop) */}
+        <button
+          type="button"
+          onClick={goToNext}
+          aria-label={`Next slide: ${nextSlide.tag}`}
+          className="hidden lg:flex flex-col items-end gap-2 text-white/75 hover:text-white transition-colors duration-300 cursor-pointer shrink-0 group"
+        >
+          <span className="text-[12px] font-bold tracking-[0.2em] uppercase">
+            {nextSlide.tag}
+          </span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="w-7 h-7 transition-transform duration-300 group-hover:translate-x-1"
+          >
+            <path strokeLinecap="square" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Bottom Centered Scroll Hairline Indicator */}
+      <div className="relative z-10 flex flex-col items-center gap-3 pb-0">
+        <a
+          href="#practice"
+          className="flex flex-col items-center gap-3 text-white/80 hover:text-white transition-colors"
+        >
+          <span className="text-[12px] font-normal tracking-[0.2em] uppercase">
+            Scroll
+          </span>
+          <span
+            aria-hidden="true"
+            className="scroll-hairline w-[1px] h-14 lg:h-[70px] bg-white/75 block"
+          />
+        </a>
       </div>
     </section>
   );

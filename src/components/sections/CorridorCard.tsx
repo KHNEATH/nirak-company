@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CorridorItem } from "@/data/corridors";
 
 interface CorridorCardProps {
@@ -7,40 +8,63 @@ interface CorridorCardProps {
 
 export function CorridorCard({ corridor }: CorridorCardProps) {
   return (
-    <article className="h-full bg-light-surface-container-low rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg border border-light-outline-variant">
-      <div className="flex flex-col gap-gutter-md">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-sm bg-light-secondary-container">
-          <Image
-            src={corridor.image.src}
-            alt={corridor.image.alt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover transition-transform duration-media-reveal ease-media-reveal hover:scale-105"
-          />
-        </div>
-        <span className="font-label text-label-md uppercase text-light-secondary tabular-nums">
-          {corridor.routeCode}
+    <Link
+      href="/about#capabilities"
+      className="group relative block h-[340px] lg:h-[360px] overflow-hidden bg-[#13201f] transition-shadow duration-500 ease-out hover:shadow-[5px_10px_30px_6px_rgba(0,0,0,0.22)]"
+    >
+      {/* Background Photo */}
+      <Image
+        src={corridor.image.src}
+        alt={corridor.image.alt}
+        fill
+        sizes={
+          corridor.wide
+            ? "(max-width: 1024px) 100vw, 35vw"
+            : "(max-width: 1024px) 100vw, 24vw"
+        }
+        className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-[1.14]"
+      />
+
+      {/* Rest-State Subtle Gradient Scrim */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent transition-opacity duration-500 group-hover:opacity-60"
+      />
+
+      {/* Top Route Tag */}
+      <div className="relative z-10 p-5 flex items-center justify-between gap-2">
+        <span className="px-2.5 py-1 bg-black/45 backdrop-blur-xs text-[11px] font-medium uppercase tracking-[0.12em] text-white/90">
+          {corridor.category}
         </span>
-        <h3 className="font-headline text-headline-md text-light-on-surface">
-          {corridor.title}
-        </h3>
-        <p className="font-body text-body-md text-light-on-surface-variant">
-          {corridor.description}
-        </p>
+        <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-white/80 tabular-nums">
+          {corridor.specs[0]?.value}
+        </span>
       </div>
 
-      <dl className="grid grid-cols-3 gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
-        {corridor.specs.map((spec) => (
-          <div key={spec.label}>
-            <dt className="font-label text-label-md text-light-on-surface-variant">
-              {spec.label}
-            </dt>
-            <dd className="font-body text-body-md text-light-on-surface tabular-nums">
-              {spec.value}
-            </dd>
+      {/* Bottom Title Band with DOHWA Sliding Dark Architectural Sweep */}
+      <div className="absolute inset-x-0 bottom-0 h-[106px] overflow-hidden">
+        {/* Sliding Dark Forest-Charcoal Surface */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#0d1c1b] border-t-2 border-dohwa-emerald -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.18,1)]"
+        />
+
+        <div className="relative z-10 h-full px-6 py-4 flex flex-col justify-center gap-1.5">
+          <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-dohwa-divider-blue/85 tabular-nums">
+            {corridor.routeCode}
+          </span>
+          <h3 className="text-[19px] lg:text-[20px] font-normal leading-[1.3] text-white line-clamp-2">
+            {corridor.title}
+          </h3>
+          <div className="flex items-center gap-4 text-[12px] font-light text-white/80 tabular-nums">
+            {corridor.specs.slice(0, 2).map((spec) => (
+              <span key={spec.label}>
+                {spec.label}: {spec.value}
+              </span>
+            ))}
           </div>
-        ))}
-      </dl>
-    </article>
+        </div>
+      </div>
+    </Link>
   );
 }

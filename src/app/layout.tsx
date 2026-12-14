@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Google_Sans } from "next/font/google";
+import { Roboto } from "next/font/google";
 import "./globals.css";
 
-const googleSans = Google_Sans({
+const roboto = Roboto({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "700"],
   style: ["normal", "italic"],
-  variable: "--font-google-sans",
+  variable: "--font-roboto",
   display: "swap",
-  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
-  title: "Nirak Engineering",
+  title: {
+    default: "Nirak Engineering — Highway & Infrastructure Advisory",
+    template: "%s | Nirak Engineering",
+  },
   description:
-    "Independent geometric design, grade separation, and structural pavement advisory for national highway authorities and infrastructure consortia.",
+    "Independent geometric design, grade separation, structural pavement engineering, and road safety audits for national highway authorities and infrastructure consortia.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${googleSans.variable} scroll-smooth`}>
-      <body className="bg-light-surface text-light-on-surface font-body antialiased">
+    <html lang="en" className={`${roboto.variable} scroll-smooth`}>
+      <body className="bg-white text-dohwa-ink font-body antialiased selection:bg-dohwa-green selection:text-white">
         {children}
       </body>
     </html>
