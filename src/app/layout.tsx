@@ -12,10 +12,7 @@ const googleSans = Google_Sans({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Strada & Co. — Highway Engineering & Interchange Advisory",
-    template: "%s | Strada & Co.",
-  },
+  title: "Nirak Engineering",
   description:
     "Independent geometric design, grade separation, and structural pavement advisory for national highway authorities and infrastructure consortia.",
 };
